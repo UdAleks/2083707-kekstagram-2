@@ -23,4 +23,4 @@ function createRandomIdFromRangeGenerator (min, max) {
   };
 }
 
-export {getRandomInteger, getRandomArrayElement, createRandomIdFromRangeGenerator};
+export { getRandomInteger, getRandomArrayElement, createRandomIdFromRangeGenerator };

@@ -107,7 +107,7 @@ const createComment = () => ({
 });
 
 
-const createPostInformation = () => {
+const createPhoto = () => {
   const photoId = generatePhotoId();
   return {
     id: photoId,
@@ -118,6 +118,6 @@ const createPostInformation = () => {
   };
 };
 
-const createPostInformationArray = () => Array.from({length: POSTS_ARRAY}, createPostInformation);
+const createPhotos = () => Array.from({length: POSTS_ARRAY}, createPhoto);
 
-export {createPostInformationArray};
+export { createPhotos };
