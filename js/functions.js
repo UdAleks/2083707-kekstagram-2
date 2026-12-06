@@ -47,8 +47,7 @@ const START_MEETING = '14:00';
 const MEETING_DURATION = 90;
 
 const calculateHoursToMinutes = (string) => {
-  let timeArray = [];
-  timeArray = string.split(':').map(Number);
+  const timeArray = string.split(':').map(Number);
   return timeArray[0] * 60 + timeArray[1];
 };
 
