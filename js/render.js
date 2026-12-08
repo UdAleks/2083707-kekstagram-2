@@ -1,3 +1,5 @@
+import { openFullsize } from './fullsize-image.js';
+
 const pictures = document.querySelector('.pictures');
 const pictureTemplate = document.querySelector('#picture').content;
 const createPicture = pictureTemplate.querySelector('.picture');
@@ -11,6 +13,10 @@ const render = (photos) => {
     pictureData.alt = description;
     newPicture.querySelector('.picture__comments').textContent = comments.length;
     newPicture.querySelector('.picture__likes').textContent = likes;
+
+    newPicture.addEventListener('click', () => {
+      openFullsize({url, description});
+    });
     fragment.appendChild(newPicture);
   });
 

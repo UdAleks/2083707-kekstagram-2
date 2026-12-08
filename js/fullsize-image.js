@@ -1,29 +1,40 @@
 import { isEscapeKey } from './util.js';
 
 const bigPicture = document.querySelector('.big-picture');
-const picture = bigPicture.querySelector('.big-picture__img');
+const picture = bigPicture.querySelector('img');
 const likes = bigPicture.querySelector('.likes-count');
 const shownComments = bigPicture.querySelector('.social__comment-shown-count');
 const totalComments = bigPicture.querySelector('.social__comment-total-count');
-const pictureDescription = bigPicture.querySelector('.social-caption');
+const pictureDescription = bigPicture.querySelector('.social__caption');
 const commentsCount = bigPicture.querySelector('.social__comment-count');
 const commentsLoader = bigPicture.querySelector('.comments-loader');
 const body = document.body;
 const pictures = document.querySelector('.pictures');
 const closeButton = bigPicture.querySelector('.big-picture__cancel');
 
-pictures.addEventListener('click', (evt) => {
-  const link = evt.target.closest('a');
-  evt.preventDefault();
+// pictures.addEventListener('click', (evt) => {
+//   const link = evt.target.closest('a');
+//   evt.preventDefault();
+//   bigPicture.classList.remove('hidden');
+//   commentsCount.classList.add('hidden');
+//   commentsLoader.classList.add('hidden');
+//   body.classList.add('modal-open');
+//   const linkImage = link.querySelector('.picture__img');
+//   picture.src = linkImage.src;
+//   picture.alt = linkImage.alt;
+//   pictureDescription.textContent = linkImage.alt;
+
+
+// });
+
+const openFullsize = ({ url, description }) => {
   bigPicture.classList.remove('hidden');
-  commentsCount.classList.add('hidden');
-  commentsLoader.classList.add('hidden');
   body.classList.add('modal-open');
-  const linkImage = link.querySelector('.picture__img');
-  picture.src = linkImage.src;
-  picture.alt = linkImage.alt;
-  pictureDescription.textContent = linkImage.alt;
-});
+  picture.src = url;
+  picture.alt = description;
+  pictureDescription.textContent = description;
+
+};
 
 //Закрытие окна по нажатию на электронную кнопку
 closeButton.addEventListener('click', () => {
@@ -40,3 +51,5 @@ document.addEventListener('keydown', (evt) => {
     body.classList.remove('modal-open');
   }
 });
+
+export { openFullsize };
