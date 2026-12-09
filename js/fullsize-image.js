@@ -1,4 +1,5 @@
 import { isEscapeKey } from './util.js';
+import { renderComments } from './comments-render.js';
 
 const bigPicture = document.querySelector('.big-picture');
 const picture = bigPicture.querySelector('img');
@@ -9,7 +10,7 @@ const pictureDescription = bigPicture.querySelector('.social__caption');
 const commentsCount = bigPicture.querySelector('.social__comment-count');
 const commentsLoader = bigPicture.querySelector('.comments-loader');
 const body = document.body;
-const pictures = document.querySelector('.pictures');
+// const pictures = document.querySelector('.pictures');
 const closeButton = bigPicture.querySelector('.big-picture__cancel');
 
 // pictures.addEventListener('click', (evt) => {
@@ -27,16 +28,32 @@ const closeButton = bigPicture.querySelector('.big-picture__cancel');
 
 // });
 
-const openFullsize = ({ url, description }) => {
+// const openFullsize = ({ url, description }) => {
+//   bigPicture.classList.remove('hidden');
+//   body.classList.add('modal-open');
+//   commentsCount.classList.add('hidden');
+//   commentsLoader.classList.add('hidden');
+//   picture.src = url;
+//   picture.alt = description;
+//   pictureDescription.textContent = description;
+
+// };
+
+const openFullsize = (photo) => {
   bigPicture.classList.remove('hidden');
   body.classList.add('modal-open');
-  picture.src = url;
-  picture.alt = description;
-  pictureDescription.textContent = description;
-
+  commentsCount.classList.add('hidden');
+  commentsLoader.classList.add('hidden');
+  picture.src = photo.url;
+  picture.alt = photo.description;
+  pictureDescription.textContent = photo.description;
+  likes.textContent = photo.likes;
+  shownComments.textContent = photo.comments.length;
+  totalComments.textContent = photo.comments.length;
+  renderComments(photo.comments);
 };
 
-//Закрытие окна по нажатию на электронную кнопку
+// Закрытие окна по нажатию на электронную кнопку
 closeButton.addEventListener('click', () => {
   bigPicture.classList.add('hidden');
   body.classList.remove('modal-open');
