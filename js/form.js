@@ -4,10 +4,6 @@ const isEscapeKey = (evt) => evt.key === 'Escape';
 const MAX_HASHTAG_COUNT = 5;
 const MAX_COMMENT_LENGTH = 140;
 const HASHTAG_REGEX = /^#[a-zа-яё0-9]{1,19}$/i;
-//пример валидации ролик 9.12
-//hashtag.test('#keks');
-//должен вернуть true или false
-//массив хештегов пропускаем через это тест.
 
 const inputForm = document.querySelector('.img-upload__form');
 const inputUpload = document.querySelector('.img-upload__input');
@@ -103,42 +99,3 @@ function closeModal() {
 inputUpload.addEventListener('change', () => {
   openModal();
 });
-
-// const closeUpload = () => {
-//   uploadOverlay.classList.add('hidden');
-//   inputForm.reset();
-// };
-
-// // Закрытие окна по нажатию на электронную кнопку
-// closeButton.addEventListener('click', () => {
-//   closeUpload();
-// });
-
-//Закрытие окна по нажатию ESC
-
-
-//Вопрос к Виктории   body.classList.add('modal-open'); - нужно ли сделать функции на открытите и закрытие в util.js
-// const closeModalEsc = (target) => (evt) => {
-//   if (isEscapeKey(evt)) {
-//     evt.preventDefault();
-//     // closeUpload();
-//     target();
-//   }
-// };
-
-// const closeModalButton = (target) => (evt) => {
-//   evt.preventDefault();
-//   // closeUpload();
-//   target();
-// };
-// открытие и закрытие модальных окон тоже в утилиты?
-
-// const showModal = (target) => {
-//   target.classList.remove('hidden');
-//   body.classList.add('modal-open');
-// };
-
-// const hideModal = (target) => {
-//   target.classList.add('hidden');
-//   body.classList.remove('modal-open');
-// };
