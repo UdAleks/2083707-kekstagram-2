@@ -13,7 +13,7 @@ const commentsCount = bigPicture.querySelector('.social__comment-count'); //
 const commentsLoader = bigPicture.querySelector('.comments-loader');
 
 const closeButton = bigPicture.querySelector('.big-picture__cancel');
-const socialComments = document.querySelector('.social__comments');
+// const socialComments = document.querySelector('.social__comments');
 // let startCommentNumber = 0;
 // const commentsBlockStep = 5;
 // let currentComments = [];
