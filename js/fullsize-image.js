@@ -65,7 +65,7 @@ const showModal = (isVisible = true) => {
 
   bigPicture.classList.add('hidden');
   body.classList.remove('modal-open');
-  document.addEventListener('keydown', onDocumentKeydown);
+  document.removeEventListener('keydown', onDocumentKeydown);
 };
 
 const openFullSize = (photo) => {
