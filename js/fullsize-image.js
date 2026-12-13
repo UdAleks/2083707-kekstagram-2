@@ -1,6 +1,8 @@
-// import { createComment } from './create-comment.js';
+import { createComment } from './create-comment.js';
 import { isEscapeKey } from './util.js';
-// import { isEscapeKey, showModal } from './util.js';
+
+
+const COMMENTS_BLOCK_STEP = 5;
 
 const body = document.body;
 const bigPicture = document.querySelector('.big-picture');
@@ -9,49 +11,41 @@ const likes = bigPicture.querySelector('.likes-count');
 const shownComments = bigPicture.querySelector('.social__comment-shown-count');
 const totalComments = bigPicture.querySelector('.social__comment-total-count');
 const pictureDescription = bigPicture.querySelector('.social__caption');
-const commentsCount = bigPicture.querySelector('.social__comment-count'); //
 const commentsLoader = bigPicture.querySelector('.comments-loader');
 
 const closeButton = bigPicture.querySelector('.big-picture__cancel');
-// const socialComments = document.querySelector('.social__comments');
-// let startCommentNumber = 0;
-// const commentsBlockStep = 5;
-// let currentComments = [];
+const socialComments = document.querySelector('.social__comments');
+let startCommentNumber = 0;
+
+let currentComments = [];
 
 
-// const renderComments = () => {
-//   commentsLoader.classList.remove('hidden');
-//   const fragment = document.createDocumentFragment();
+const renderComments = () => {
+  commentsLoader.classList.remove('hidden');
+  const fragment = document.createDocumentFragment();
 
-//   const commentsBlock = currentComments.slice(startCommentNumber, startCommentNumber + commentsBlockStep);
+  const commentsBlock = currentComments.slice(startCommentNumber, startCommentNumber + COMMENTS_BLOCK_STEP);
 
-//   commentsBlock.forEach((comment) => {
-//     fragment.append(createComment(comment));
-//   });
-
-
-//   if (startCommentNumber + commentsBlock.length >= currentComments.length) {
-//     commentsLoader.classList.add('hidden');
-//   }
+  commentsBlock.forEach((comment) => {
+    fragment.append(createComment(comment));
+  });
 
 
-//   socialComments.append(fragment);
-//   startCommentNumber += commentsBlock.length;
+  if (startCommentNumber + commentsBlock.length >= currentComments.length) {
+    commentsLoader.classList.add('hidden');
+  }
 
-//   shownComments.textContent = startCommentNumber;
 
-// };
+  socialComments.append(fragment);
+  startCommentNumber += commentsBlock.length;
 
-// commentsLoader.addEventListener('click', () => {
-//   renderComments();
-// });
+  shownComments.textContent = startCommentNumber;
 
-// closeFullSize(); //showModal(false) + обнуление клмментов
-// const closeFullSize = () => {
-//   showModal(false);
-//   startCommentNumber = 0;
-//   currentComments = [];
-// };
+};
+
+commentsLoader.addEventListener('click', () => {
+  renderComments();
+});
 
 
 const showModal = (isVisible = true) => {
@@ -65,35 +59,32 @@ const showModal = (isVisible = true) => {
 
   bigPicture.classList.add('hidden');
   body.classList.remove('modal-open');
+  startCommentNumber = 0;
+  currentComments = [];
   document.removeEventListener('keydown', onDocumentKeydown);
 };
 
 const openFullSize = (photo) => {
   showModal();
-  commentsCount.classList.add('hidden'); //
-  commentsLoader.classList.add('hidden'); //
   picture.src = photo.url;
   picture.alt = photo.description;
   pictureDescription.textContent = photo.description;
   likes.textContent = photo.likes;
-  shownComments.textContent = photo.comments.length;
   totalComments.textContent = photo.comments.length;
-  // socialComments.innerHTML = '';
-  // currentComments = photo.comments;
-  // renderComments(); //
+  socialComments.innerHTML = '';
+  currentComments = photo.comments;
+  renderComments();
 };
 
 // Закрытие окна по нажатию на электронную кнопку
 closeButton.addEventListener('click', () => {
   showModal(false);
-  // closeFullSize(); //showModal(false) + обнуление клмментов
 });
 
 function onDocumentKeydown (evt) {
   if (isEscapeKey(evt)) {
     evt.preventDefault();
     showModal(false);
-    // closeFullSize(); //showModal(false) + обнуление клмментов
   }
 }
 
