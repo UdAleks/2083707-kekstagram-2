@@ -7,7 +7,6 @@ const fragment = document.createDocumentFragment();
 let localPhotos;
 
 const render = (photos) => {
-
   localPhotos = [... photos];
 
   localPhotos.forEach((photo) => {
@@ -21,7 +20,6 @@ const render = (photos) => {
 
     fragment.appendChild(newPicture);
   });
-
 
   pictures.appendChild(fragment);
 };

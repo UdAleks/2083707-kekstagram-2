@@ -1,5 +1,4 @@
-// import { isEscapeKey } from './util.js';
-const isEscapeKey = (evt) => evt.key === 'Escape';
+import { isEscapeKey } from './util.js';
 
 const MAX_HASHTAG_COUNT = 5;
 const MAX_COMMENT_LENGTH = 140;
@@ -10,19 +9,19 @@ const inputUpload = document.querySelector('.img-upload__input');
 const uploadOverlay = document.querySelector('.img-upload__overlay');
 const closeButton = uploadOverlay.querySelector('.img-upload__cancel');
 const body = document.body;
-const inputHastags = inputForm.querySelector('.text__hashtags');
+const inputHashtags = inputForm.querySelector('.text__hashtags');
 const inputDescription = inputForm.querySelector('.text__description');
 
 const pristine = new Pristine(inputForm, {
   classTo: 'img-upload__field-wrapper',
   errorTextParent: 'img-upload__field-wrapper',
   errorTextClass: 'img-upload__field-wrapper--error',
-});
+}, false);
 
 pristine.addValidator(
-  inputHastags,
+  inputHashtags,
   validateHashtags,
-  'Отсутствие спецсимволов, кроме №, не более 5 тегов и отсутсвие дублирования тегов'
+  'Отсутствие спецсимволов, кроме #, не более 5 тегов и отсутствие дублирования тегов'
 );
 
 pristine.addValidator(
@@ -55,47 +54,52 @@ function validateDescription(value) {
   return value.length <= MAX_COMMENT_LENGTH;
 }
 
-// inputForm.addEventListener('submit', (evt) => {
-//   evt.preventDefault();
-
-//   const isValid = pristine.validate();
-//   if (isValid) {
-//     console.log('Можно отправлять');
-//   } else {
-//     console.log('Форма невалидна');
-//   }
-// });
-
-//Выше код по валидации вынести в отдельный модуль
-
-const onEscKeydown = (evt) => {
-  if (isEscapeKey(evt)) {
-    evt.preventDefault();
-    closeModal();
-  }
-};
-
-const onCloseButtonClick = (evt) => {
+inputForm.addEventListener('submit', (evt) => {
   evt.preventDefault();
-  // closeUpload();
-  closeModal();
-};
 
-function openModal() {
-  uploadOverlay.classList.remove('hidden');
-  body.classList.add('modal-open');
-  document.addEventListener('keydown', onEscKeydown);
-  closeButton.addEventListener('click', onCloseButtonClick);
-}
+  const isValid = pristine.validate();
+  if (isValid) {
+    // отправляем форму
+  }
+});
 
-function closeModal() {
+
+const showModal = (isVisible = true) => {
+  if (isVisible) {
+    uploadOverlay.classList.remove('hidden');
+    body.classList.add('modal-open');
+    document.addEventListener('keydown', onDocumentKeydown);
+
+    return;
+  }
+
   uploadOverlay.classList.add('hidden');
   body.classList.remove('modal-open');
   inputForm.reset();
-  document.removeEventListener('keydown', onEscKeydown);
-  closeButton.removeEventListener('click', onCloseButtonClick);
+  pristine.reset();
+  document.removeEventListener('keydown', onDocumentKeydown);
+};
+
+closeButton.addEventListener('click', () => {
+  showModal(false);
+});
+
+function onDocumentKeydown (evt) {
+  if (isEscapeKey(evt)) {
+    evt.preventDefault();
+    showModal(false);
+  }
 }
 
 inputUpload.addEventListener('change', () => {
-  openModal();
+  showModal();
 });
+
+function onFieldKeydown (evt) {
+  if (isEscapeKey(evt)) {
+    evt.stopPropagation();
+  }
+}
+
+inputHashtags.addEventListener('keydown', onFieldKeydown);
+inputDescription.addEventListener('keydown', onFieldKeydown);
