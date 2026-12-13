@@ -18,24 +18,12 @@ const pristine = new Pristine(inputForm, {
   errorTextClass: 'img-upload__field-wrapper--error',
 }, false);
 
-pristine.addValidator(
-  inputHashtags,
-  validateHashtags,
-  'Отсутствие спецсимволов, кроме #, не более 5 тегов и отсутствие дублирования тегов'
-);
-
-pristine.addValidator(
-  inputDescription,
-  validateDescription,
-  'Не более 140 символов'
-);
-
 function validateHashtags(value) {
 
   if (!value.trim()) {
     return true;
-
   }
+
   const hashtagsArr = value.trim().toLowerCase().split(' ');
 
 
@@ -54,16 +42,6 @@ function validateDescription(value) {
   return value.length <= MAX_COMMENT_LENGTH;
 }
 
-inputForm.addEventListener('submit', (evt) => {
-  evt.preventDefault();
-
-  const isValid = pristine.validate();
-  if (isValid) {
-    // отправляем форму
-  }
-});
-
-
 const showModal = (isVisible = true) => {
   if (isVisible) {
     uploadOverlay.classList.remove('hidden');
@@ -80,10 +58,6 @@ const showModal = (isVisible = true) => {
   document.removeEventListener('keydown', onDocumentKeydown);
 };
 
-closeButton.addEventListener('click', () => {
-  showModal(false);
-});
-
 function onDocumentKeydown (evt) {
   if (isEscapeKey(evt)) {
     evt.preventDefault();
@@ -91,15 +65,44 @@ function onDocumentKeydown (evt) {
   }
 }
 
-inputUpload.addEventListener('change', () => {
-  showModal();
-});
-
 function onFieldKeydown (evt) {
   if (isEscapeKey(evt)) {
     evt.stopPropagation();
   }
 }
 
-inputHashtags.addEventListener('keydown', onFieldKeydown);
-inputDescription.addEventListener('keydown', onFieldKeydown);
+const uploadValidForm = () => {
+  pristine.addValidator(
+    inputHashtags,
+    validateHashtags,
+    `Отсутствие спецсимволов, кроме #, не более ${MAX_HASHTAG_COUNT} тегов и отсутствие дублирования тегов`
+  );
+
+  pristine.addValidator(
+    inputDescription,
+    validateDescription,
+    `Не более ${MAX_COMMENT_LENGTH} символов`
+  );
+
+  inputUpload.addEventListener('change', () => {
+    showModal();
+  });
+
+  closeButton.addEventListener('click', () => {
+    showModal(false);
+  });
+
+  inputHashtags.addEventListener('keydown', onFieldKeydown);
+  inputDescription.addEventListener('keydown', onFieldKeydown);
+
+  inputForm.addEventListener('submit', (evt) => {
+    evt.preventDefault();
+    const isValid = pristine.validate();
+
+    if (isValid) {
+    // отправляем форму
+    }
+  });
+};
+
+export { uploadValidForm };

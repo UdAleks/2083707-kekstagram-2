@@ -1,6 +1,7 @@
 import { createPhotos } from './data.js';
 import { render } from './render.js';
-import './form.js'; //по готовности поправить на экспортированную функцию?
+import { uploadValidForm } from './form.js';
 
 const photos = createPhotos();
 render(photos);
+uploadValidForm();
