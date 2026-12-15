@@ -1,8 +1,6 @@
 import { isEscapeKey } from './util.js';
-
-const MAX_HASHTAG_COUNT = 5;
-const MAX_COMMENT_LENGTH = 140;
-const HASHTAG_REGEX = /^#[a-zа-яё0-9]{1,19}$/i;
+import { isValid, resetValidation } from './validation.js';
+import { resetEffectsToDefault, editImage } from './effects.js';
 
 const inputForm = document.querySelector('.img-upload__form');
 const inputUpload = document.querySelector('.img-upload__input');
@@ -11,36 +9,6 @@ const closeButton = uploadOverlay.querySelector('.img-upload__cancel');
 const body = document.body;
 const inputHashtags = inputForm.querySelector('.text__hashtags');
 const inputDescription = inputForm.querySelector('.text__description');
-
-const pristine = new Pristine(inputForm, {
-  classTo: 'img-upload__field-wrapper',
-  errorTextParent: 'img-upload__field-wrapper',
-  errorTextClass: 'img-upload__field-wrapper--error',
-}, false);
-
-function validateHashtags(value) {
-
-  if (!value.trim()) {
-    return true;
-  }
-
-  const hashtagsArr = value.trim().toLowerCase().split(' ');
-
-
-  if (hashtagsArr.length > MAX_HASHTAG_COUNT) {
-    return false;
-  }
-
-  if (new Set(hashtagsArr).size !== hashtagsArr.length) {
-    return false;
-  }
-
-  return hashtagsArr.every((hashtag) => HASHTAG_REGEX.test(hashtag));
-}
-
-function validateDescription(value) {
-  return value.length <= MAX_COMMENT_LENGTH;
-}
 
 const showModal = (isVisible = true) => {
   if (isVisible) {
@@ -51,10 +19,11 @@ const showModal = (isVisible = true) => {
     return;
   }
 
+  resetEffectsToDefault();
   uploadOverlay.classList.add('hidden');
   body.classList.remove('modal-open');
   inputForm.reset();
-  pristine.reset();
+  resetValidation();
   document.removeEventListener('keydown', onDocumentKeydown);
 };
 
@@ -72,23 +41,14 @@ function onFieldKeydown (evt) {
 }
 
 const uploadValidForm = () => {
-  pristine.addValidator(
-    inputHashtags,
-    validateHashtags,
-    `Отсутствие спецсимволов, кроме #, не более ${MAX_HASHTAG_COUNT} тегов и отсутствие дублирования тегов`
-  );
-
-  pristine.addValidator(
-    inputDescription,
-    validateDescription,
-    `Не более ${MAX_COMMENT_LENGTH} символов`
-  );
+  editImage();
 
   inputUpload.addEventListener('change', () => {
     showModal();
   });
 
-  closeButton.addEventListener('click', () => {
+  closeButton.addEventListener('click', (evt) => {
+    evt.preventDefault();
     showModal(false);
   });
 
@@ -97,9 +57,8 @@ const uploadValidForm = () => {
 
   inputForm.addEventListener('submit', (evt) => {
     evt.preventDefault();
-    const isValid = pristine.validate();
 
-    if (isValid) {
+    if (isValid()) {
     // отправляем форму
     }
   });
