@@ -98,7 +98,6 @@ const generateMessageSentence = () => {
   return sentence.join(' ');
 };
 
-
 const createComment = () => ({
   id: generateCommentId(),
   name: getRandomArrayElement(NAMES),
@@ -106,9 +105,9 @@ const createComment = () => ({
   message: generateMessageSentence(),
 });
 
-
 const createPhoto = () => {
   const photoId = generatePhotoId();
+
   return {
     id: photoId,
     url: `photos/${photoId}.jpg`,
