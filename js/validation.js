@@ -12,24 +12,22 @@ const pristine = new Pristine(inputForm, {
   errorTextClass: 'img-upload__field-wrapper--error',
 });
 
-const validateHashtags = (value) => {
+const normalizeHashtags = (value) => value.trim().toLowerCase().split(' ');
 
+const validateHashtags = (value) => {
   if (!value.trim()) {
     return true;
   }
 
-  const hashtagsArr = value.trim().toLowerCase().split(' ');
+  return normalizeHashtags(value).every((hashtag) => HASHTAG_REGEX.test(hashtag));
+};
 
+const validateCount = (value) => normalizeHashtags(value).length <= MAX_HASHTAG_COUNT;
 
-  if (hashtagsArr.length > MAX_HASHTAG_COUNT) {
-    return false;
-  }
+const validateUnique = (value) => {
+  const hashtags = normalizeHashtags(value);
 
-  if (new Set(hashtagsArr).size !== hashtagsArr.length) {
-    return false;
-  }
-
-  return hashtagsArr.every((hashtag) => HASHTAG_REGEX.test(hashtag));
+  return new Set(hashtags).size === hashtags.length;
 };
 
 const validateDescription = (value) => value.length <= MAX_COMMENT_LENGTH;
@@ -37,16 +35,28 @@ const validateDescription = (value) => value.length <= MAX_COMMENT_LENGTH;
 pristine.addValidator(
   inputHashtags,
   validateHashtags,
-  `Отсутствие спецсимволов, кроме #, не более ${MAX_HASHTAG_COUNT} тегов и отсутствие дублирования тегов`
+  'Именование хештега должно начинаться с # и включать буквы и/или цифры. Специальные символы не должны использоваться.'
+);
+
+pristine.addValidator(
+  inputHashtags,
+  validateCount,
+  `Не более ${MAX_HASHTAG_COUNT} хештегов.`
+);
+
+pristine.addValidator(
+  inputHashtags,
+  validateUnique,
+  'Хештеги не должны повторяться.'
 );
 
 pristine.addValidator(
   inputDescription,
   validateDescription,
-  `Не более ${MAX_COMMENT_LENGTH} символов`
+  `Не более ${MAX_COMMENT_LENGTH} символов.`
 );
 
-export const isValid = () => pristine.validate();
-export const resetValidation = () => {
-  pristine.reset();
-};
+const isValid = () => pristine.validate();
+const resetValidation = () => pristine.reset();
+
+export { isValid, resetValidation };

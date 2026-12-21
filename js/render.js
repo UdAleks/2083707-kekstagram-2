@@ -7,7 +7,7 @@ const fragment = document.createDocumentFragment();
 let localPhotos;
 
 const render = (photos) => {
-  localPhotos = [... photos];
+  localPhotos = [...photos];
 
   localPhotos.forEach((photo) => {
     const newPicture = createPicture.cloneNode(true);

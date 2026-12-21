@@ -1,6 +1,6 @@
 import { isEscapeKey } from './util.js';
-import { isValid, resetValidation } from './validation.js';
-import { resetEffectsToDefault, editImage } from './effects.js';
+import { resetValidation } from './validation.js';
+import { resetEffectsToDefault } from './effects.js';
 
 const inputForm = document.querySelector('.img-upload__form');
 const inputUpload = document.querySelector('.img-upload__input');
@@ -29,6 +29,9 @@ const showModal = (isVisible = true) => {
 
 function onDocumentKeydown (evt) {
   if (isEscapeKey(evt)) {
+    if (document.querySelector('.error')) {
+      return;
+    }
     evt.preventDefault();
     showModal(false);
   }
@@ -40,9 +43,7 @@ function onFieldKeydown (evt) {
   }
 }
 
-const uploadValidForm = () => {
-  editImage();
-
+const connectForm = () => {
   inputUpload.addEventListener('change', () => {
     showModal();
   });
@@ -54,14 +55,8 @@ const uploadValidForm = () => {
 
   inputHashtags.addEventListener('keydown', onFieldKeydown);
   inputDescription.addEventListener('keydown', onFieldKeydown);
-
-  inputForm.addEventListener('submit', (evt) => {
-    evt.preventDefault();
-
-    if (isValid()) {
-    // отправляем форму
-    }
-  });
 };
 
-export { uploadValidForm };
+const closeForm = () => showModal(false);
+
+export { connectForm, closeForm };

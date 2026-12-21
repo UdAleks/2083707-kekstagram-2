@@ -1,7 +1,16 @@
-import { createPhotos } from './data.js';
+// import { createPhotos } from './data.js';
 import { render } from './render.js';
-import { uploadValidForm } from './form.js';
+import { connectForm, closeForm } from './form.js';
+import { getData, sendData } from './api.js';
+import { showDataError, showSuccessMessage, showErrorMessage } from './messages.js';
 
-const photos = createPhotos();
-render(photos);
-uploadValidForm();
+const showSuccessSend = () => {
+  closeForm();
+  showSuccessMessage();
+};
+getData(render, showDataError);
+
+// const photos = createPhotos();
+// render(photos);
+connectForm();
+sendData(showSuccessSend, showErrorMessage);

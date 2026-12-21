@@ -70,72 +70,70 @@ const resetEffectsToDefault = () => {
   updateScale(DEFAULT_RANGE);
 };
 
-const editImage = () => {
-  resetEffectsToDefault();
+controlSmaller.addEventListener('click', () => {
+  if (currentScale > MIN_RANGE) {
+    updateScale(currentScale - SCALE_STEP);
+  }
+});
 
-  controlSmaller.addEventListener('click', () => {
-    if (currentScale > MIN_RANGE) {
-      updateScale(currentScale - SCALE_STEP);
-    }
-  });
+controlBigger.addEventListener('click', () => {
+  if (currentScale < MAX_RANGE) {
+    updateScale(currentScale + SCALE_STEP);
+  }
+});
 
-  controlBigger.addEventListener('click', () => {
-    if (currentScale < MAX_RANGE) {
-      updateScale(currentScale + SCALE_STEP);
-    }
-  });
+noUiSlider.create(slider, {
+  range: {
+    min: 0,
+    max: 1,
+  },
+  start: 1,
+  step: 0.1,
+  connect: 'lower',
+  format: {
+    to: function (value) {
+      if (Number.isInteger(value)) {
+        return value.toFixed(0);
+      }
+      return value.toFixed(1);
+    },
+    from: function (value) {
+      return parseFloat(value);
+    },
+  },
+});
 
-  noUiSlider.create(slider, {
+effectList.addEventListener('change', (evt) => {
+  const effectsElement = evt.target;
+
+  if (!(effectsElement.value in EFFECTS)) {
+    cancelEffectMode();
+
+    return;
+  }
+
+  currentEffect = EFFECTS[effectsElement.value];
+  sliderContainer.classList.remove('hidden');
+  slider.noUiSlider.updateOptions({
     range: {
-      min: 0,
-      max: 1,
+      min: currentEffect.min,
+      max: currentEffect.max,
     },
-    start: 1,
-    step: 0.1,
-    connect: 'lower',
-    format: {
-      to: function (value) {
-        if (Number.isInteger(value)) {
-          return value.toFixed(0);
-        }
-        return value.toFixed(1);
-      },
-      from: function (value) {
-        return parseFloat(value);
-      },
-    },
+    start: currentEffect.max,
+    step: currentEffect.step,
   });
 
-  effectList.addEventListener('change', (evt) => {
-    const effectsElement = evt.target;
+});
 
-    if (!(effectsElement.value in EFFECTS)) {
-      cancelEffectMode();
+slider.noUiSlider.on('update', () => {
+  const sliderValue = slider.noUiSlider.get();
+  effectLevel.value = sliderValue;
 
-      return;
-    }
+  if (currentEffect) {
+    previewImage.style.filter = `${currentEffect.style}(${sliderValue}${currentEffect.unit})`;
+  }
+});
 
-    currentEffect = EFFECTS[effectsElement.value];
-    sliderContainer.classList.remove('hidden');
-    slider.noUiSlider.updateOptions({
-      range: {
-        min: currentEffect.min,
-        max: currentEffect.max,
-      },
-      start: currentEffect.max,
-      step: currentEffect.step,
-    });
+resetEffectsToDefault();
 
-  });
-
-  slider.noUiSlider.on('update', () => {
-    const sliderValue = slider.noUiSlider.get();
-    effectLevel.value = sliderValue;
-
-    if (currentEffect) {
-      previewImage.style.filter = `${currentEffect.style}(${sliderValue}${currentEffect.unit})`;
-    }
-  });
-};
-
-export { resetEffectsToDefault, editImage };
+export { resetEffectsToDefault };
