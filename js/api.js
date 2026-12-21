@@ -1,4 +1,5 @@
 // import { showDataError, showSuccessMessage, showErrorMessage } from './messages.js';
+import { isValid } from './validation.js';
 
 const BASE_URL = 'https://31.javascript.htmlacademy.pro/kekstagram';
 const ROUTE = {
@@ -41,6 +42,9 @@ const unblockUploadButton = () => {
 const sendData = (onSuccess, onError) => {
   inputForm.addEventListener('submit', (evt) => {
     evt.preventDefault();
+    if (!isValid()) {
+      return;
+    }
 
     blockUploadButton();
     const formData = new FormData(evt.target);
@@ -56,7 +60,6 @@ const sendData = (onSuccess, onError) => {
         throw new Error();
       }
       onSuccess();
-      // showSuccessMessage();
     })
       .catch(() => {
         onError();

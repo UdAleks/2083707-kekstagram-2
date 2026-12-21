@@ -1,6 +1,6 @@
 import { isEscapeKey } from './util.js';
-import { isValid, resetValidation } from './validation.js';
-import { resetEffectsToDefault, editImage } from './effects.js';
+import { resetValidation } from './validation.js';
+import { resetEffectsToDefault } from './effects.js';
 
 const inputForm = document.querySelector('.img-upload__form');
 const inputUpload = document.querySelector('.img-upload__input');
@@ -43,10 +43,7 @@ function onFieldKeydown (evt) {
   }
 }
 
-const uploadValidForm = () => {
-  isValid();
-  editImage();
-
+const connectForm = () => {
   inputUpload.addEventListener('change', () => {
     showModal();
   });
@@ -62,4 +59,4 @@ const uploadValidForm = () => {
 
 const closeForm = () => showModal(false);
 
-export { uploadValidForm, closeForm };
+export { connectForm, closeForm };
