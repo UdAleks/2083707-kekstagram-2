@@ -1,11 +1,16 @@
 // import { createPhotos } from './data.js';
 import { render } from './render.js';
-import { uploadValidForm } from './form.js';
+import { uploadValidForm, closeForm } from './form.js';
 import { getData, sendData } from './api.js';
+import { showDataError, showSuccessMessage, showErrorMessage } from './messages.js';
 
-getData(render);
+const showSuccessSend = () => {
+  closeForm();
+  showSuccessMessage();
+};
+getData(render, showDataError);
 
 // const photos = createPhotos();
 // render(photos);
 uploadValidForm();
-sendData();
+sendData(showSuccessSend, showErrorMessage);

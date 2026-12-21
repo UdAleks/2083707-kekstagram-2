@@ -1,4 +1,4 @@
-import { showDataError, showSuccessMessage, showErrorMessage } from './messages.js';
+// import { showDataError, showSuccessMessage, showErrorMessage } from './messages.js';
 
 const BASE_URL = 'https://31.javascript.htmlacademy.pro/kekstagram';
 const ROUTE = {
@@ -13,7 +13,7 @@ const UPLOAD_BUTTON_STATUS = {
 const inputForm = document.querySelector('.img-upload__form');
 const uploadButton = inputForm.querySelector('.img-upload__submit');
 
-const getData = (onSuccess) => fetch(`${BASE_URL}${ROUTE.GET_DATA}`)
+const getData = (onSuccess, onError) => fetch(`${BASE_URL}${ROUTE.GET_DATA}`)
   .then((response) => {
     if (response.ok) {
       return response.json();
@@ -24,8 +24,8 @@ const getData = (onSuccess) => fetch(`${BASE_URL}${ROUTE.GET_DATA}`)
   .then((data) => {
     onSuccess(data);
   })
-  .catch((err) => {
-    showDataError(err);
+  .catch(() => {
+    onError();
   });
 
 const blockUploadButton = () => {
@@ -38,7 +38,7 @@ const unblockUploadButton = () => {
   uploadButton.textContent = UPLOAD_BUTTON_STATUS.DEFAULT;
 };
 
-const sendData = (onSuccess) => {
+const sendData = (onSuccess, onError) => {
   inputForm.addEventListener('submit', (evt) => {
     evt.preventDefault();
 
@@ -56,10 +56,10 @@ const sendData = (onSuccess) => {
         throw new Error();
       }
       onSuccess();
-      showSuccessMessage();
+      // showSuccessMessage();
     })
       .catch(() => {
-        showErrorMessage();
+        onError();
       })
       .finally(() => {
         unblockUploadButton();

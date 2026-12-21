@@ -29,6 +29,9 @@ const showModal = (isVisible = true) => {
 
 function onDocumentKeydown (evt) {
   if (isEscapeKey(evt)) {
+    if (document.querySelector('.error')) {
+      return;
+    }
     evt.preventDefault();
     showModal(false);
   }
@@ -57,4 +60,6 @@ const uploadValidForm = () => {
   inputDescription.addEventListener('keydown', onFieldKeydown);
 };
 
-export { uploadValidForm };
+const closeForm = () => showModal(false);
+
+export { uploadValidForm, closeForm };

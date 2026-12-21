@@ -56,5 +56,7 @@ pristine.addValidator(
   `Не более ${MAX_COMMENT_LENGTH} символов.`
 );
 
-export const isValid = () => pristine.validate();
-export const resetValidation = () => pristine.reset();
+const isValid = () => pristine.validate();
+const resetValidation = () => pristine.reset();
+
+export { isValid, resetValidation };
