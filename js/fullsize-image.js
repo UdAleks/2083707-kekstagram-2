@@ -66,7 +66,6 @@ const openFullSize = (photo) => {
   renderComments();
 };
 
-// Закрытие окна по нажатию на электронную кнопку
 closeButton.addEventListener('click', () => {
   showModal(false);
 });

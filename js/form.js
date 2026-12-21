@@ -41,6 +41,7 @@ function onFieldKeydown (evt) {
 }
 
 const uploadValidForm = () => {
+  isValid();
   editImage();
 
   inputUpload.addEventListener('change', () => {
@@ -54,14 +55,6 @@ const uploadValidForm = () => {
 
   inputHashtags.addEventListener('keydown', onFieldKeydown);
   inputDescription.addEventListener('keydown', onFieldKeydown);
-
-  inputForm.addEventListener('submit', (evt) => {
-    evt.preventDefault();
-
-    if (isValid()) {
-    // отправляем форму
-    }
-  });
 };
 
 export { uploadValidForm };
