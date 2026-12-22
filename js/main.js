@@ -3,14 +3,22 @@ import { render } from './render.js';
 import { connectForm, closeForm } from './form.js';
 import { getData, sendData } from './api.js';
 import { showDataError, showSuccessMessage, showErrorMessage } from './messages.js';
+import { initFilters } from './filters.js';
 
-const showSuccessSend = () => {
+const onSuccessSend = () => {
   closeForm();
   showSuccessMessage();
 };
-getData(render, showDataError);
 
-// const photos = createPhotos();
-// render(photos);
+const onSuccessData = (photos) => {
+  render(photos);
+  initFilters(photos, render);
+};
+
+getData(onSuccessData, showDataError);
+
+initFilters();
+
 connectForm();
-sendData(showSuccessSend, showErrorMessage);
+
+sendData(onSuccessSend, showErrorMessage);

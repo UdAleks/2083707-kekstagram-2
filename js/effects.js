@@ -2,7 +2,7 @@ const SCALE_STEP = 25;
 const MIN_RANGE = 25;
 const MAX_RANGE = 100;
 const DEFAULT_RANGE = 100;
-const EFFECTS = {
+const Effect = {
   chrome: {
     style: 'grayscale',
     min: 0,
@@ -106,13 +106,13 @@ noUiSlider.create(slider, {
 effectList.addEventListener('change', (evt) => {
   const effectsElement = evt.target;
 
-  if (!(effectsElement.value in EFFECTS)) {
+  if (!(effectsElement.value in Effect)) {
     cancelEffectMode();
 
     return;
   }
 
-  currentEffect = EFFECTS[effectsElement.value];
+  currentEffect = Effect[effectsElement.value];
   sliderContainer.classList.remove('hidden');
   slider.noUiSlider.updateOptions({
     range: {
