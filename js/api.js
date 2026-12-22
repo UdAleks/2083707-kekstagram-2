@@ -1,8 +1,7 @@
-// import { showDataError, showSuccessMessage, showErrorMessage } from './messages.js';
 import { isValid } from './validation.js';
 
 const BASE_URL = 'https://31.javascript.htmlacademy.pro/kekstagram';
-const ROUTE = {
+const Route = {
   GET_DATA: '/data',
   SEND_DATA: '/',
 };
@@ -14,7 +13,7 @@ const UPLOAD_BUTTON_STATUS = {
 const inputForm = document.querySelector('.img-upload__form');
 const uploadButton = inputForm.querySelector('.img-upload__submit');
 
-const getData = (onSuccess, onError) => fetch(`${BASE_URL}${ROUTE.GET_DATA}`)
+const getData = (onSuccess, onError) => fetch(`${BASE_URL}${Route.GET_DATA}`)
   .then((response) => {
     if (response.ok) {
       return response.json();
@@ -50,7 +49,7 @@ const sendData = (onSuccess, onError) => {
     const formData = new FormData(evt.target);
 
     fetch(
-      `${BASE_URL}${ROUTE.SEND_DATA}`,
+      `${BASE_URL}${Route.SEND_DATA}`,
       {
         method: 'POST',
         body: formData,

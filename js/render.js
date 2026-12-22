@@ -7,6 +7,7 @@ const fragment = document.createDocumentFragment();
 let localPhotos;
 
 const render = (photos) => {
+  pictures.querySelectorAll('.picture').forEach((element) => element.remove());
   localPhotos = [...photos];
 
   localPhotos.forEach((photo) => {
