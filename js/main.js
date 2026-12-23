@@ -1,4 +1,3 @@
-// import { createPhotos } from './data.js';
 import { render } from './render.js';
 import { connectForm, closeForm } from './form.js';
 import { getData, sendData } from './api.js';
@@ -16,8 +15,6 @@ const onSuccessData = (photos) => {
 };
 
 getData(onSuccessData, showDataError);
-
-initFilters();
 
 connectForm();
 

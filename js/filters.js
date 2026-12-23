@@ -1,4 +1,4 @@
-import { debounce } from './render-utils.js';
+import { debounce } from './util.js';
 
 const RANDOM_PHOTOS_COUNT = 10;
 const RERENDER_DELAY = 500;
