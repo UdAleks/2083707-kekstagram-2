@@ -39,7 +39,8 @@ function onDocumentKeydown (evt) {
   if (isEscapeKey(evt)) {
     if (document.querySelector('.error')
       || document.activeElement === inputHashtags
-      || document.activeElement === inputDescription) {
+      || document.activeElement === inputDescription
+      || closeButton.disabled) {
       return;
     }
     evt.preventDefault();
