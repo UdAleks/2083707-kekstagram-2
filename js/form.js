@@ -30,17 +30,13 @@ const showModal = (isVisible = true) => {
 
 function onDocumentKeydown (evt) {
   if (isEscapeKey(evt)) {
-    if (document.querySelector('.error')) {
+    if (document.querySelector('.error')
+      || document.activeElement === inputHashtags
+      || document.activeElement === inputDescription) {
       return;
     }
     evt.preventDefault();
     showModal(false);
-  }
-}
-
-function onFieldKeydown (evt) {
-  if (isEscapeKey(evt)) {
-    evt.stopPropagation();
   }
 }
 
@@ -54,9 +50,6 @@ const connectForm = () => {
     evt.preventDefault();
     showModal(false);
   });
-
-  inputHashtags.addEventListener('keydown', onFieldKeydown);
-  inputDescription.addEventListener('keydown', onFieldKeydown);
 };
 
 const closeForm = () => showModal(false);
