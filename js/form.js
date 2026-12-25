@@ -10,6 +10,8 @@ const closeButton = uploadOverlay.querySelector('.img-upload__cancel');
 const body = document.body;
 const inputHashtags = inputForm.querySelector('.text__hashtags');
 const inputDescription = inputForm.querySelector('.text__description');
+const previewImage = document.querySelector('.img-upload__preview img');
+const effectsPreview = document.querySelectorAll('.effects__preview');
 
 const showModal = (isVisible = true) => {
   if (isVisible) {
@@ -23,6 +25,11 @@ const showModal = (isVisible = true) => {
   resetEffectsToDefault();
   uploadOverlay.classList.add('hidden');
   body.classList.remove('modal-open');
+  previewImage.src = '../img/error-format.svg';
+  previewImage.alt = 'Неверный формат файла. Выберите файл в формате gif, jpg, jpeg, png или webp.';
+  effectsPreview.forEach((effectPreview) => {
+    effectPreview.style.backgroundImage = '';
+  });
   inputForm.reset();
   resetValidation();
   document.removeEventListener('keydown', onDocumentKeydown);
